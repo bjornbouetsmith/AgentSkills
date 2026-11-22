@@ -107,7 +107,7 @@ Complex output should be asserted exactly rather than printed:
 ```csharp
 string result = value.Dump(new JsonFormatter());
 
-Assert.AreEqual("{\"Name\":\"test\",\"Count\":5,\"Enabled\":true}", result);
+Assert.Equal("{\"Name\":\"test\",\"Count\":5,\"Enabled\":true}", result);
 ```
 
 When fixing a test that previously used non-deterministic data, replace the
