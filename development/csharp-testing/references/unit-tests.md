@@ -5,13 +5,13 @@
 ```csharp
 public sealed class OrderServiceTests
 {
-    private readonly IOrderRepository _repository = Substitute.For<IOrderRepository>();
-    private readonly ILogger<OrderService> _logger = Substitute.For<ILogger<OrderService>>();
+    private readonly Mock<IOrderRepository> _repository = new();
+    private readonly Mock<ILogger<OrderService>> _logger = new();
     private readonly OrderService _sut;
 
     public OrderServiceTests()
     {
-        _sut = new OrderService(_repository, _logger);
+        _sut = new OrderService(_repository.Object, _logger.Object);
     }
 
     [Fact]
@@ -25,9 +25,9 @@ public sealed class OrderServiceTests
 
         var result = await _sut.PlaceOrderAsync(request, CancellationToken.None);
 
-        result.IsSuccess.Should().BeTrue();
-        result.Value.Should().NotBeNull();
-        result.Value!.CustomerId.Should().Be("cust-123");
+        Assert.True(result.IsSuccess);
+        Assert.NotNull(result.Value);
+        Assert.Equal("cust-123", result.Value!.CustomerId);
     }
 
     [Fact]
@@ -41,8 +41,8 @@ public sealed class OrderServiceTests
 
         var result = await _sut.PlaceOrderAsync(request, CancellationToken.None);
 
-        result.IsSuccess.Should().BeFalse();
-        result.Error.Should().Contain("at least one item");
+        Assert.False(result.IsSuccess);
+        Assert.Contains("at least one item", result.Error);
     }
 }
 ```
@@ -58,7 +58,7 @@ public sealed class OrderServiceTests
 [InlineData("user+tag@example.co.uk", true)]
 public void IsValidEmail_ReturnsExpected(string email, bool expected)
 {
-    EmailValidator.IsValid(email).Should().Be(expected);
+    Assert.Equal(expected, EmailValidator.IsValid(email));
 }
 
 [Theory]
@@ -67,8 +67,8 @@ public async Task PlaceOrderAsync_RejectsInvalidOrders(CreateOrderRequest reques
 {
     var result = await _sut.PlaceOrderAsync(request, CancellationToken.None);
 
-    result.IsSuccess.Should().BeFalse();
-    result.Error.Should().Contain(expectedError);
+    Assert.False(result.IsSuccess);
+    Assert.Contains(expectedError, result.Error);
 }
 
 public static TheoryData<CreateOrderRequest, string> InvalidOrderCases => new()

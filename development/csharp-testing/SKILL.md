@@ -124,6 +124,7 @@ data with a fixed value and assert the resulting output exactly.
 - Do not write tests that only exercise framework behavior or mirror the
   implementation line by line.
 - Aim for at least 80% coverage
+- Test each class in isolation. Do not rely on other classes to test a class.
 
 ### Testing complete checklist
 

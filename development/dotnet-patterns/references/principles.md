@@ -65,3 +65,8 @@ public interface IOrderRepository
 // Registration
 builder.Services.AddScoped<IOrderRepository, SqlOrderRepository>();
 ```
+
+### 4 Cyclomatic Complexity
+
+Aim for low cyclomatic complexity. Break down complex methods into smaller, testable units, possibly extracting to private methods or separate classes.
+When breaking down methods, consider the Single Responsibility Principle (SRP) and keep methods focused on a single task.
