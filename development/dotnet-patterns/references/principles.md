@@ -70,3 +70,9 @@ builder.Services.AddScoped<IOrderRepository, SqlOrderRepository>();
 
 Aim for low cyclomatic complexity. Break down complex methods into smaller, testable units, possibly extracting to private methods or separate classes.
 When breaking down methods, consider the Single Responsibility Principle (SRP) and keep methods focused on a single task.
+
+### 5. Class design and cohesion
+When designing or refactoring a class, ensure that it has a single responsibility and that its methods are cohesive. 
+Avoid large classes with multiple responsibilities, as they can become difficult to maintain and test.
+Extract related functionality into separate classes or services to improve cohesion and maintainability.
+Introduce new classes or services when a class is doing too much, and ensure that each class has a clear and focused purpose.
